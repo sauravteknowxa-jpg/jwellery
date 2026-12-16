@@ -89,12 +89,12 @@ function Navbar(){
             </ul>
 
             <div className="hidden lg:flex gap-6">
-                <a
-                    href="/login"
+                <NavLink
+                    to="/login"
                     className="bg-[#4d0607] text-[#e6c777] border border-[#e6c777] shadow-md hover:bg-[#e6c777] hover:text-black transition-all duration-300 px-6 py-2 rounded-xl"
                 >
                     Sign In
-                </a>
+                </NavLink>
             </div>
 
             <button
@@ -134,7 +134,7 @@ function Navbar(){
 
                     <li className="w-full pt-2">
                         <NavLink
-                            to="/contact"
+                            to="/login"
                             onClick={() => setShowMenu(false)}
                             className="block w-full text-center bg-[#4d0607] text-[#e6c777] border border-[#e6c777] shadow-md hover:bg-[#e6c777] hover:text-black transition-all duration-300 px-6 py-3 rounded-xl"
                         >

@@ -720,9 +720,9 @@ function ContactPage() {
           }
         />
 
-        <div className="grid lg:grid-cols-2 gap-10">
+        <div className="grid min-w-0 lg:grid-cols-2 gap-10">
           {/* Left Side */}
-          <div className="space-y-5">
+          <div className="min-w-0 space-y-5">
             <div className="grid sm:grid-cols-2 gap-4">
               {info.map((item) => {
                 const Icon = item.icon;
@@ -733,7 +733,7 @@ function ContactPage() {
                     href={item.link || "#"}
                     target={item.t === "WhatsApp" ? "_blank" : "_self"}
                     rel="noopener noreferrer"
-                    className={`block p-5 rounded-2xl bg-white border border-gray-200 hover:border-[#B2844B] hover:shadow-lg transition-all duration-300 ${
+                    className={`block min-w-0 p-5 rounded-2xl bg-white border border-gray-200 hover:border-[#B2844B] hover:shadow-lg transition-all duration-300 ${
                       item.link ? "cursor-pointer" : ""
                     }`}
                   >
@@ -745,22 +745,22 @@ function ContactPage() {
                       {item.t}
                     </div>
 
-                    <div className="font-medium mt-1 text-sm">{item.v}</div>
+                    <div className="font-medium mt-1 text-sm break-words">{item.v}</div>
                   </a>
                 );
               })}
             </div>
 
             {/* Map */}
-            <div className="rounded-2xl overflow-hidden border border-gray-200 shadow-lg aspect-[16/10]">
-              <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14397.90961083328!2d84.85767273910412!3d25.555779148229433!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x398d55f11dd9f813%3A0x6d3ae9bae8e85ece!2sBihta%2C%20Bihar%20801103!5e0!3m2!1sen!2sin!4v1797184179504!5m2!1sen!2sin" width="600" height="450" style={{border:0}} allowFullScreen="" loading="lazy" referrerPolicy="strict-origin-when-cross-origin"></iframe>
+            <div className="relative w-full overflow-hidden rounded-2xl border border-gray-200 shadow-lg aspect-[16/10]">
+              <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14397.90961083328!2d84.85767273910412!3d25.555779148229433!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x398d55f11dd9f813%3A0x6d3ae9bae8e85ece!2sBihta%2C%20Bihar%20801103!5e0!3m2!1sen!2sin!4v1797184179504!5m2!1sen!2sin" className="absolute inset-0 h-full w-full border-0" allowFullScreen="" loading="lazy" referrerPolicy="strict-origin-when-cross-origin"></iframe>
             </div>
           </div>
 
           {/* Right Side Form */}
           <form
             onSubmit={handleSubmit}
-            className="p-6 sm:p-10 rounded-3xl bg-white border border-gray-200 shadow-2xl"
+            className="min-w-0 p-6 sm:p-10 rounded-3xl bg-white border border-gray-200 shadow-2xl"
           >
             <h3 className="text-2xl font-semibold">Send us a message</h3>
 
