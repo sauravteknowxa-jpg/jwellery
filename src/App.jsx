@@ -1,10 +1,10 @@
 
 import { Route, Routes , Link, useNavigate } from 'react-router-dom';
-import Home from './component/Home';
+//import Home from './component/Home';
 import './index.css'
-import Gems from './component/gems';
-import About from './component/About';
-import Contact from './component/Contact';
+// import Gems from './component/gems';
+// import About from './component/About';
+// import Contact from './component/Contact';
 import Navbar from './component/Navbar';
 import { FaArrowRight, FaArrowRightArrowLeft, FaFacebook, FaInstagram, FaLinkedin, FaPhone, FaWhatsapp } from 'react-icons/fa6';
 import { CiClock1, CiMail } from 'react-icons/ci';
