@@ -63,6 +63,60 @@ export const liveConsultants = [
   }
 ];
 
+export const sellingJewellery = [
+  {
+    id: "bs-1",
+    badge: "BESTSELLER",
+    category: "Earrings",
+    name: "22K Temple Jhumka Earrings",
+    purity: "BIS 916 Hallmarked Gold",
+    description: "Intricately carved traditional gold jhumkas with antique finish, lightweight comfort, and festive charm.",
+    price: 42500,
+    image: "/image/cat-earrings.webp",
+  },
+  {
+    id: "bs-2",
+    badge: "TOP RATED",
+    category: "Necklaces",
+    name: "Royal Kundan Bridal Necklace",
+    purity: "22K Gold & Uncut Polki",
+    description: "Graceful bridal necklace handcrafted to sit seamlessly along the neckline for weddings and grand celebrations.",
+    price: 118000,
+    image: "/image/cat-necklaces.webp",
+  },
+  {
+    id: "bs-3",
+    badge: "20% OFF",
+    category: "Bangles",
+    name: "Heritage Filigree Gold Kada",
+    purity: "BIS 916 Hallmarked Gold",
+    description: "Hand-finished heirloom kada bangle featuring fine filigree artistry and secure screw-clasp locking.",
+    price: 68900,
+    image: "/image/cat-bangles.webp",
+  },
+  {
+    id: "bs-4",
+    badge: "FEATURED",
+    category: "Pendants",
+    name: "Solitaire Halo Gold Pendant",
+    purity: "18K Rose Gold & IGI Diamond",
+    description: "Elegant everyday pendant crafted for effortless layering, subtle sparkle, and timeless gifting.",
+    price: 29500,
+    image: "/image/cat-pendants.webp",
+  },
+  {
+    id: "bs-5",
+    badge: "TRENDING",
+    category: "Rings",
+    name: "Classic Prong Solitaire Ring",
+    purity: "18K Hallmarked Gold • VVS-EF",
+    description: "Certified solitaire ring designed with a high-brilliance four-prong setting for engagements and milestones.",
+    price: 36000,
+    image: "/image/cat-rings.webp",
+  },
+];
+
+
 export const jewelleryCollections = [
   {
     id: 'j1',

@@ -8,7 +8,7 @@ import './index.css'
 import Navbar from './component/Navbar';
 import { FaArrowRight, FaArrowRightArrowLeft, FaFacebook, FaInstagram, FaLinkedin, FaPhone, FaWhatsapp } from 'react-icons/fa6';
 import { CiClock1, CiMail } from 'react-icons/ci';
-import {  faqList, jewelleryCollections,  liveConsultants } from './data';
+import {  faqList, jewelleryCollections,  liveConsultants, sellingJewellery } from './data';
 import { useState } from 'react';
 import { BiChevronDown, BiChevronRight, BiMapPin, BiPhone, BiRadio, BiX } from 'react-icons/bi';
 
@@ -200,7 +200,7 @@ function HomePage(){
 
   const featuredCategories = [
     { name: "Bridal Heirlooms", detail: "For your once-in-a-lifetime moments", image: "/image/cat-bridal-sets.webp" },
-    { name: "Necklaces", detail: "A statement, made personal", image: "/image/cat-necklaces.webp" },
+    { name: "Necklaces", detail: "A statement, made personal", image: "/image/cat-necklace.webp" },
     { name: "Bangles", detail: "Tradition in every detail", image: "/image/cat-bangles.webp" },
     { name: "Earrings", detail: "The finishing touch", image: "/image/cat-earrings.webp" },
   ];
@@ -208,142 +208,169 @@ function HomePage(){
   return(
     <main className="overflow-hidden">
       
-      <section className="relative w-full h-[calc(100vh-80px)] overflow-hidden">
-            <Slider {...settings} className="w-full h-full">
-              {[
-                "/image/diamond.jpg",
-                "/image/kangan.jpg",
-                "/image/necklace.jpg",
-              ].map((img, i) => (
-                <div key={i} className="w-full h-[calc(100vh-80px)] relative">
-                  <img
-                    src={img}
-                    className="w-full h-full object-cover object-center"
-                    alt=""
-                  />
-                  <div className="absolute inset-0 bg-black/50"></div>
-                </div>
-              ))}
-            </Slider>
-
-            <div
-              className="
-                absolute inset-0 text-white z-10
-                overflow-y-auto lg:overflow-visible
-                flex items-start lg:items-center
-                pt-24 lg:pt-0
-              "
-            >
-              <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 pb-20 mt-10">
-                <div className="max-w-3xl">
-                  <div className="mb-6 inline-flex items-center gap-2 rounded-full bg-amber-500/20 px-4 py-2 text-sm font-medium text-[#e6c777]">
-                    Trusted Destination for Fine Jewellery
-                  </div>
-
-                  <h1 className="font-['Cinzel'] text-2xl font-bold leading-tight sm:text-5xl lg:text-6xl">
-                    Grace in Every Gem,{" "}
-                    <span className="text-[#e6c777]">
-                      Crafted for Timeless Elegance
-                    </span>
-                  </h1>
-
-                  <p className="mt-6 text-lg sm:text-xl text-white/80">
-                    Discover certified gold, diamond, and heritage jewellery collections.
-                  </p>
-
-                  <div className="mt-10 flex flex-wrap gap-4">
-                    <a
-                      href="/collections"
-                      className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#e6c777] to-amber-500 px-8 text-[#4d0607] font-semibold shadow-lg transition-all duration-300 hover:shadow-xl hover:-translate-y-1"
-                    >
-                      Explore Collections <FaArrowRight className="text-sm" />
-                    </a>
-
-                    <a
-                      href="/contact"
-                      className="inline-flex h-12 items-center justify-center rounded-full border-2 border-[#e6c777] px-8 text-white font-semibold backdrop-blur-sm transition-all duration-300 hover:bg-[#e6c777] hover:text-[#4d0607] hover:shadow-lg hover:-translate-y-1"
-                    >
-                      Book Appointment
-                    </a>
-
-                    <a
-                      href="tel:+916207841176"
-                      className="inline-flex h-12 items-center justify-center rounded-full bg-white/10 px-8 text-white font-semibold backdrop-blur-md border border-white/20 transition-all duration-300 hover:bg-green-500 hover:border-green-500 hover:shadow-lg hover:-translate-y-1"
-                    >
-                      📞 Call Now
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
-        </section>
       
-      <section className="py-16 md:py-20 bg-[#fdf8eb] border-y border-[#e6c777]/60 text-zinc-900">
-  <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
-      <div>
-        <span className="text-xs font-bold tracking-widest text-[#5a090b] uppercase flex items-center gap-1.5">
-          <span className="w-2 h-2 rounded-full bg-[#5a090b] animate-pulse" /> LIVE STYLING SESSIONS
-        </span>
-        <h2 className="font-['Cinzel'] font-bold text-2xl sm:text-3xl lg:text-4xl text-[#5a090b] mt-1">
-          Grownidhi Live Jewellery Showcase
-        </h2>
-        <p className="text-sm text-zinc-800 mt-1.5">
-          Explore bridal sets, gemstone guidance, and custom design sessions with our specialists.
-        </p>
-      </div>
-      <Link
-        to="/live"
-        className="inline-flex items-center gap-1.5 text-sm font-bold text-[#5a090b] hover:text-black"
-      >
-        View all live sessions <BiChevronRight size={16} />
-      </Link>
-    </div>
-
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
-      {liveConsultants.map((live) => (
-        <div
-          key={live.id}
-          className="bg-[#fffdf7] border border-[#e6c777]/70 hover:border-[#5a090b] rounded-2xl overflow-hidden flex flex-col transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl"
-        >
-          <div className="h-44 bg-gradient-to-br from-[#fef3c7] to-[#fde68a] relative flex items-center justify-center overflow-hidden">
-            <img
-              src={live.avatar}
-              alt={live.name}
-              className="absolute inset-0 w-full h-full object-cover opacity-25 blur-xs"
-            />
-            <span className="absolute top-3 left-3 bg-[#5a090b] text-white text-[10px] font-bold px-2 py-0.5 rounded-full flex items-center gap-1 shadow">
-              <span className="w-1.5 h-1.5 rounded-full bg-amber-300 animate-pulse" /> LIVE
-            </span>
-            <span className="absolute top-3 right-3 bg-black/75 text-white text-[10px] px-2 py-0.5 rounded-full flex items-center gap-1">
-              <BsEye size={11} /> {live.viewers}
-            </span>
-            <div className="w-16 h-16 rounded-full border-2 border-[#5a090b] relative z-10 overflow-hidden shadow-md">
-              <img src={live.avatar} alt={live.name} className="w-full h-full object-cover" />
-            </div>
-          </div>
-
-          <div className="p-4 flex flex-col flex-1">
-            <span className="text-xs font-semibold text-[#5a090b] line-clamp-1 mb-1">
-              {live.topic}
-            </span>
-            <h4 className="font-bold text-black text-sm mb-1">{live.name}</h4>
-            <p className="text-xs text-zinc-800 mb-4">
-              {live.title} • {live.experience}
-            </p>
-            <button
-              className="mt-auto w-full py-2.5 rounded-xl bg-[#5a090b] hover:bg-black text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow transition-all"
-              onClick={() => onWatchLive(live)}
-            >
-              <BiRadio size={14} /> Join Live Session
-            </button>
-          </div>
+<section className="w-full bg-[#fffdf7] text-[#4d0607]">
+  <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-10 lg:py-16">
+    <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+      
+      {/* Left Side: Clean Typography & CTAs (No Absolute Overlay) */}
+      <div className="lg:col-span-6">
+        <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#e6c777] bg-[#f8efd9] px-4 py-1.5 text-xs sm:text-sm font-semibold text-[#5a090b]">
+          Trusted Destination for Fine Jewellery
         </div>
-      ))}
+
+        <h1 className="font-['Cinzel'] text-3xl sm:text-5xl lg:text-6xl font-bold leading-tight">
+          Grace in Every Gem,{" "}
+          <span className="text-[#9b741d]">
+            Crafted for Timeless Elegance
+          </span>
+        </h1>
+
+        <p className="mt-5 text-base sm:text-lg text-[#62534b] leading-relaxed max-w-xl">
+          Discover certified gold, diamond, and heritage jewellery collections handcrafted for weddings, milestones, and everyday grace.
+        </p>
+
+        <div className="mt-8 flex flex-wrap gap-3 sm:gap-4">
+          <a
+            href="/collection"
+            className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#e6c777] to-amber-500 px-7 text-[#4d0607] font-semibold shadow-lg transition-all duration-300 hover:shadow-xl hover:-translate-y-0.5"
+          >
+            Explore Collections <FaArrowRight className="text-sm" />
+          </a>
+
+          <a
+            href="/contact"
+            className="inline-flex h-12 items-center justify-center rounded-full border-2 border-[#5a090b] px-7 text-[#5a090b] font-semibold transition-all duration-300 hover:bg-[#5a090b] hover:text-white hover:-translate-y-0.5"
+          >
+            Book Appointment
+          </a>
+
+          <a
+            href="tel:+916207841176"
+            className="inline-flex h-12 items-center justify-center rounded-full border border-[#d8c49b] bg-[#f8efd9] px-6 text-[#5a090b] font-semibold transition-all duration-300 hover:bg-[#5a090b] hover:border-[#5a090b] hover:text-white hover:-translate-y-0.5"
+          >
+            Call Now
+          </a>
+        </div>
+      </div>
+
+      {/* Right Side: Unobstructed 4-Image Luxury Slider */}
+      <div className="lg:col-span-6">
+        <div className="w-full h-[360px] sm:h-[460px] lg:h-[520px] rounded-2xl overflow-hidden border-2 border-[#e6c777]/50 shadow-[0_20px_50px_rgba(212,175,55,0.18)] bg-zinc-950">
+          <Slider
+            {...settings}
+            className="w-full h-full [&_.slick-list]:h-full [&_.slick-track]:h-full [&_.slick-slide>div]:h-full"
+          >
+            {[
+              {
+                src: "/image/cat-necklaces.webp",
+                alt: "Certified diamond jewellery showcase",
+              },
+              {
+                src: "/image/cat-rings.webp",
+                alt: "Handcrafted gold kangan collection",
+              },
+              {
+                src: "/image/signature.webp",
+                alt: "Bridal and fine gold necklace collection",
+              },
+              {
+                src: "/image/cat-earrings.webp",
+                alt: "Solitaire and gold ring collection",
+              },
+            ].map((slide, i) => (
+              <div key={i} className="w-full h-full">
+                <img
+                  src={slide.src}
+                  alt={slide.alt}
+                  className="w-full h-full object-cover object-center"
+                />
+              </div>
+            ))}
+          </Slider>
+        </div>
+      </div>
+
     </div>
   </div>
 </section>
 
+
+       <section className="py-16 bg-[#fffdf7] text-black">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Section Heading */}
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
+          <div>
+            <span className="text-xs font-bold tracking-widest text-[#5a090b] uppercase">
+              CUSTOMER FAVOURITES
+            </span>
+            <h2 className="font-['Cinzel'] font-bold text-3xl sm:text-4xl text-[#5a090b] mt-1">
+              Best Selling Jewellery
+            </h2>
+            <p className="text-sm text-zinc-800 mt-1">
+              Our most-loved hallmarked gold and certified diamond designs, handcrafted for every occasion.
+            </p>
+          </div>
+
+          <Link
+            to="/collection"
+            className="inline-flex items-center gap-1 text-sm font-bold text-[#5a090b] hover:text-black transition-colors"
+          >
+            Explore All <BiChevronRight size={18} />
+          </Link>
+        </div>
+
+        {/* 5 Cards Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
+          {sellingJewellery.map((item) => (
+            <div
+              key={item.id}
+              className="bg-[#fffdf7] border border-[#e6c777]/80 hover:border-[#5a090b] rounded-2xl overflow-hidden flex flex-col transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl"
+            >
+              {/* Upper Half: Clear Image + Top Left Badge */}
+              <div className="h-48 bg-gradient-to-br from-[#fef3c7] to-[#fde68a] relative overflow-hidden">
+                <img
+                  src={item.image}
+                  alt={item.name}
+                  className="w-full h-full object-cover object-center transition-transform duration-300 hover:scale-105"
+                />
+                <span className="absolute top-3 left-3 bg-[#5a090b] text-amber-300 text-[10px] font-bold tracking-wider uppercase px-2.5 py-0.5 rounded-full shadow">
+                  {item.badge}
+                </span>
+              </div>
+
+              {/* Lower Half: Category, Title, Description & View Details Button */}
+              <div className="p-4 flex flex-col flex-1">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-[#5a090b] mb-1">
+                  {item.category} • {item.purity}
+                </span>
+
+                <h3 className="font-bold text-black text-base leading-snug mb-1.5">
+                  {item.name}
+                </h3>
+
+                <p className="text-xs text-zinc-800 leading-relaxed mb-4 flex-1">
+                  {item.description}
+                </p>
+
+                <div className="pt-3 border-t border-[#e6c777]/60">
+                  <p className="text-sm font-bold text-black mb-2.5">
+                    ₹{item.price.toLocaleString("en-IN")}
+                  </p>
+                  <Link
+                    to="/collection"
+                    className="w-full py-2.5 rounded-xl bg-[#5a090b] hover:bg-black text-white text-xs font-bold flex items-center justify-center gap-1 shadow transition-all"
+                  >
+                    View Details <BiChevronRight size={15} />
+                  </Link>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  
 <section className="relative isolate overflow-hidden bg-[#5a090b] py-16 sm:py-20 lg:py-24 text-[#fffdf7]">
   <div aria-hidden="true" className="absolute -right-32 -top-36 h-96 w-96 rounded-full border border-[#e6c777]/20" />
   <div aria-hidden="true" className="absolute -right-16 -top-20 h-64 w-64 rounded-full border border-[#e6c777]/15" />
@@ -393,6 +420,15 @@ function HomePage(){
       ))}
     </div>
   </div>
+</section>
+
+<section className="py-16 md:py-20 bg-[#fffdf7]  text-zinc-900">
+      <div className="max-w-7xl mx-auto ">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
+            <img src="/image/home_promo_1.webp" alt="Heritage Jewellery" className="w-full rounded-2xl shadow-lg" />
+            <img src="/image/home_promo_2.webp" alt="Contemporary Designs" className="w-full rounded-2xl shadow-lg" />
+        </div>
+      </div>
 </section>
 
 <section className="py-16 md:py-20 bg-[#fffdf7] text-zinc-900">
