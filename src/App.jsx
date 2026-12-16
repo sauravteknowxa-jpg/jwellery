@@ -662,26 +662,26 @@ function ContactPage() {
       {
         icon: BiPhone,
         t: "Phone",
-        v: "+91 62616 71594",
-        link: "tel:+916261671594",
+        v: "+91 6207841176",
+        link: "tel:+916207841176",
       },
       {
         icon: CiMail ,
         t: "Email",
-        v: "swarnkarvivahmanch@gmail.com",
-        link: "mailto:swarnkarvivahmanch@gmail.com",
+        v: "sauravkr5060@gmail.com",
+        link: "mailto:sauravkr5060@gmail.com",
       },
       {
         icon: BiMapPin,
         t: "Address",
-        v: "Ganj Basoda, District Vidisha, Madhya Pradesh - 464221",
+        v: "Bihta,Patna,Bihar,India,801103",
         link: null,
       },
       {
         icon: FiMessageCircle,
         t: "WhatsApp",
-        v: "+91 98273 33516",
-        link: "https://wa.me/919827333516",
+        v: "+91 6207841176",
+        link: "https://wa.me/916207841176",
       },
     ];
 
