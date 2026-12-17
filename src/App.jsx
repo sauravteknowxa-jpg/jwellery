@@ -165,8 +165,8 @@ function Footer() {
 
           
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white">
-          <span>© {new Date().getFullYear()} AstroVeda Technologies Pvt. Ltd. All rights reserved.</span>
-          <span>Astrology is a traditional guidance science for introspection and reflection.</span>
+          <span>© {new Date().getFullYear()} Grownidhi Technologies Pvt. Ltd. All rights reserved.</span>
+          <span>Grownidhi is a traditional guidance science for introspection and reflection.</span>
           <button 
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} 
             className="text-amber-400 hover:text-amber-300 transition-colors font-medium"
@@ -200,7 +200,7 @@ function HomePage(){
 
   const featuredCategories = [
     { name: "Bridal Heirlooms", detail: "For your once-in-a-lifetime moments", image: "/image/cat-bridal-sets.webp" },
-    { name: "Necklaces", detail: "A statement, made personal", image: "/image/cat-necklace.webp" },
+    { name: "Necklaces", detail: "A statement, made personal", image: "/image/cat-necklaces.webp" },
     { name: "Bangles", detail: "Tradition in every detail", image: "/image/cat-bangles.webp" },
     { name: "Earrings", detail: "The finishing touch", image: "/image/cat-earrings.webp" },
   ];
